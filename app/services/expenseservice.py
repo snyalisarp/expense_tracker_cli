@@ -29,7 +29,8 @@ class ExpenseService:
             return False
         
         target_expense[expense_field] = new_value
-        return self.db.save(target_expense)
+        if self.db.save(target_expense):
+            print(f"Expense with ID: {target_expense["id"]} with field: {expense_field} succesfully updated value: {new_value}")
     
     def list_expenses(self):
         expenses = [Expense.from_dict(e) for e in self.db.get_all()]
