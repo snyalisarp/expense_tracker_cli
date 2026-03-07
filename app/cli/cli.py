@@ -32,7 +32,10 @@ def main():
     args = parser.parse_args()
 
     if args.command == "add":
-        service.add_expense(args.description, args.amount)
+        try:
+            service.add_expense(args.description, args.amount)
+        except Exception as e:
+            print(f"ERROR!!! Expense couldn't generated: {e}")
     
     elif args.command == "list":
         service.list_expenses()
